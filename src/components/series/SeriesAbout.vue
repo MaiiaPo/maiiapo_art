@@ -1,7 +1,10 @@
 <template>
   <section class="series-about" aria-labelledby="series-about-title">
-    <div class="series-about__inner">
-      <div class="series-about__visual">
+    <div
+      class="series-about__inner"
+      :class="{ 'series-about__inner--text': !about.image }"
+    >
+      <div v-if="about.image" class="series-about__visual">
         <img
           class="series-about__img"
           :src="about.image"
@@ -68,6 +71,10 @@ defineProps<{
   margin-inline: auto;
 }
 
+.series-about__inner--text {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .series-about__visual {
   min-width: 0;
 }
@@ -125,6 +132,7 @@ defineProps<{
 
 .series-about__title-line {
   display: block;
+  min-height: 1.05em;
 }
 
 .series-about__text {
@@ -158,6 +166,7 @@ defineProps<{
 
 .series-about__quote-line {
   display: block;
+  min-height: 1.15em;
 }
 
 @media (max-width: 900px) {

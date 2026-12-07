@@ -50,7 +50,7 @@ const { locale, setLocale, t } = useI18n()
   width: 100%;
   padding: 22px 40px;
   box-sizing: border-box;
-  background: #f3f3f3;
+  background: #fff;
   color: #151515;
   font-family: "Inter", sans-serif;
 }

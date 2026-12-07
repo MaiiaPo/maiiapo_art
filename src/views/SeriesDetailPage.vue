@@ -2,13 +2,10 @@
   <div v-if="series" class="series-detail">
     <SeriesHeroBanner :series="series" />
     <SeriesAbout v-if="about" :about="about" />
-    <div
-      v-if="about && process"
-      class="series-detail__divider"
-      aria-hidden="true"
-    />
-    <SeriesProcess v-if="process" :process="process" />
-    <SeriesInterior :series="series" />
+    <div class="series-detail__tail">
+      <SeriesProcess v-if="process" :process="process" />
+      <SeriesInterior :series="series" />
+    </div>
   </div>
 
   <section v-else class="series-detail series-detail--empty">
@@ -58,10 +55,9 @@ const process = computed(() => {
   background: #fff;
 }
 
-.series-detail__divider {
-  height: 1px;
-  margin-inline: 40px;
-  background: #ddd;
+.series-detail__tail {
+  display: grid;
+  gap: 0;
 }
 
 .series-detail--empty {

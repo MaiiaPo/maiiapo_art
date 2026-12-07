@@ -37,20 +37,10 @@
       {{ t('works.order') }}
     </button>
 
-    <div class="work-info__blocks">
-      <section v-if="description" class="work-info__block">
+    <div v-if="description" class="work-info__blocks">
+      <section class="work-info__block">
         <h2 class="work-info__block-title">{{ t('works.aboutWork') }}</h2>
         <p class="work-info__about">{{ description }}</p>
-      </section>
-
-      <section class="work-info__block">
-        <h2 class="work-info__block-title">{{ t('works.details') }}</h2>
-        <ul class="work-info__details">
-          <li><span>{{ t('works.year') }}</span>{{ work.year }}</li>
-          <li><span>{{ t('works.medium') }}</span>{{ medium }}</li>
-          <li><span>{{ t('works.size') }}</span>{{ size }}</li>
-          <li><span>{{ t('works.status') }}</span>{{ t(`status.${work.status}`) }}</li>
-        </ul>
       </section>
     </div>
 
@@ -373,8 +363,7 @@ onUnmounted(() => {
 }
 
 .work-info__block {
-  padding: 16px 0 18px;
-  border-bottom: 1px solid #ddd;
+  padding: 16px 0 0;
 }
 
 .work-info__block-title {
@@ -393,26 +382,6 @@ onUnmounted(() => {
   line-height: 1.55;
   color: #444;
   white-space: pre-line;
-}
-
-.work-info__details {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-  color: #333;
-}
-
-.work-info__details li {
-  display: grid;
-  grid-template-columns: 100px 1fr;
-  gap: 12px;
-}
-
-.work-info__details span {
-  color: #888;
 }
 
 .work-order {

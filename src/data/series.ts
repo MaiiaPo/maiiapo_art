@@ -35,9 +35,49 @@ import readyInterior02 from '../assets/pages/series/savedForLater/ready/interior
 import readyInterior03 from '../assets/pages/series/savedForLater/ready/interior/03.png'
 import readyInterior04 from '../assets/pages/series/savedForLater/ready/interior/04.png'
 import almostOutMain from '../assets/pages/series/savedForLater/almostOut/main.png'
+import almostOutInterior01 from '../assets/pages/series/savedForLater/almostOut/interior/01.jpg'
+import almostOutInterior02 from '../assets/pages/series/savedForLater/almostOut/interior/02.jpg'
+import almostOutInterior03 from '../assets/pages/series/savedForLater/almostOut/interior/03.jpg'
+import almostOutInterior04 from '../assets/pages/series/savedForLater/almostOut/interior/04.jpg'
 import inProgressMain from '../assets/pages/series/savedForLater/inProgress/main.png'
 import settledInMain from '../assets/pages/series/savedForLater/settledIn/main.png'
 import noRushMain from '../assets/pages/series/savedForLater/noRush/main.png'
+import emptyMain from '../assets/pages/series/savedForLater/empty/main.png'
+import cutToFitMain from '../assets/pages/works/cutToFit/main.png'
+import holdingItInMain from '../assets/pages/works/holdingItIn/main.png'
+import spiralFerretMain from '../assets/pages/series/notFoundInNature/spiralFerret/main.png'
+import doubleFishMain from '../assets/pages/series/notFoundInNature/doubleFish/main.png'
+import ribbonHareMain from '../assets/pages/series/notFoundInNature/ribbonHare/main.png'
+import silentBirdMain from '../assets/pages/series/notFoundInNature/silentBird/main.png'
+import glassTurtleMain from '../assets/pages/series/notFoundInNature/glassTurtle/main.png'
+import shadowLynxMain from '../assets/pages/series/notFoundInNature/shadowLynx/main.png'
+import notFoundInterior01 from '../assets/pages/series/notFoundInNature/interior/01.jpg'
+import notFoundInterior02 from '../assets/pages/series/notFoundInNature/interior/02.jpg'
+import notFoundInterior03 from '../assets/pages/series/notFoundInNature/interior/03.jpg'
+import notFoundInterior04 from '../assets/pages/series/notFoundInNature/interior/04.jpg'
+import spiralFerretInterior01 from '../assets/pages/series/notFoundInNature/spiralFerret/interior/01.png'
+import spiralFerretInterior02 from '../assets/pages/series/notFoundInNature/spiralFerret/interior/02.png'
+import spiralFerretInterior03 from '../assets/pages/series/notFoundInNature/spiralFerret/interior/03.png'
+import spiralFerretInterior04 from '../assets/pages/series/notFoundInNature/spiralFerret/interior/04.png'
+import doubleFishInterior01 from '../assets/pages/series/notFoundInNature/doubleFish/interior/01.jpg'
+import doubleFishInterior02 from '../assets/pages/series/notFoundInNature/doubleFish/interior/02.jpg'
+import doubleFishInterior03 from '../assets/pages/series/notFoundInNature/doubleFish/interior/03.jpg'
+import doubleFishInterior04 from '../assets/pages/series/notFoundInNature/doubleFish/interior/04.jpg'
+import ribbonHareInterior01 from '../assets/pages/series/notFoundInNature/ribbonHare/interior/01.jpg'
+import ribbonHareInterior02 from '../assets/pages/series/notFoundInNature/ribbonHare/interior/02.jpg'
+import ribbonHareInterior03 from '../assets/pages/series/notFoundInNature/ribbonHare/interior/03.jpg'
+import ribbonHareInterior04 from '../assets/pages/series/notFoundInNature/ribbonHare/interior/04.jpg'
+import ribbonHareInterior05 from '../assets/pages/series/notFoundInNature/ribbonHare/interior/05.jpg'
+import silentBirdInterior01 from '../assets/pages/series/notFoundInNature/silentBird/interior/01.jpg'
+import silentBirdInterior02 from '../assets/pages/series/notFoundInNature/silentBird/interior/02.jpg'
+import silentBirdInterior03 from '../assets/pages/series/notFoundInNature/silentBird/interior/03.jpg'
+import silentBirdInterior04 from '../assets/pages/series/notFoundInNature/silentBird/interior/04.jpg'
+import silentBirdInterior05 from '../assets/pages/series/notFoundInNature/silentBird/interior/05.jpg'
+import shadowLynxInterior01 from '../assets/pages/series/notFoundInNature/shadowLynx/interior/01.jpg'
+import shadowLynxInterior02 from '../assets/pages/series/notFoundInNature/shadowLynx/interior/02.jpg'
+import shadowLynxInterior03 from '../assets/pages/series/notFoundInNature/shadowLynx/interior/03.jpg'
+import shadowLynxInterior04 from '../assets/pages/series/notFoundInNature/shadowLynx/interior/04.jpg'
+import shadowLynxInterior05 from '../assets/pages/series/notFoundInNature/shadowLynx/interior/05.jpg'
 
 export type SeriesWork = {
   id: string
@@ -158,6 +198,211 @@ export const seriesList: Series[] = [
     ],
   },
   {
+    id: 'not-found-in-nature',
+    title: 'Not Found in Nature',
+    titleRu: 'Не найдено в природе',
+    titleRuLines: ['Не найдено', 'в природе'],
+    label: 'серия',
+    description: '',
+    status: 'ready',
+    // Баннер: src/assets/pages/series/notFoundInNature/banner.png
+    // О серии: src/assets/pages/series/notFoundInNature/aboutSeries.png
+    concept: [],
+    detailImages: [],
+    interiorImages: [
+      notFoundInterior01,
+      notFoundInterior02,
+      notFoundInterior03,
+      notFoundInterior04,
+    ],
+    works: [
+      {
+        id: 'spiral-ferret',
+        index: '01',
+        title: 'The Spiral Ferret',
+        titleRu: 'Спиральный хорёк',
+        year: '2026',
+        medium: 'Холст, масло',
+        size: '30 × 30 см',
+        image: spiralFerretMain,
+        interiorImages: [
+          spiralFerretInterior01,
+          spiralFerretInterior02,
+          spiralFerretInterior03,
+          spiralFerretInterior04,
+        ],
+      },
+      {
+        id: 'double-fish',
+        index: '02',
+        title: 'The Double Fish',
+        titleRu: 'Двурыба',
+        year: '2026',
+        medium: 'Холст, масло',
+        size: '30 × 30 см',
+        image: doubleFishMain,
+        interiorImages: [
+          doubleFishInterior01,
+          doubleFishInterior02,
+          doubleFishInterior03,
+          doubleFishInterior04,
+        ],
+      },
+      {
+        id: 'ribbon-hare',
+        index: '03',
+        title: 'The Ribbon Hare',
+        titleRu: 'Ленточный заяц',
+        year: '2026',
+        medium: 'Холст, масло',
+        size: '40 × 30 см',
+        image: ribbonHareMain,
+        interiorImages: [
+          ribbonHareInterior01,
+          ribbonHareInterior02,
+          ribbonHareInterior03,
+          ribbonHareInterior04,
+          ribbonHareInterior05,
+        ],
+      },
+      {
+        id: 'silent-bird',
+        index: '04',
+        title: 'The Silent Bird',
+        titleRu: 'Безмолвная птица',
+        year: '2026',
+        medium: 'Холст, масло',
+        size: '50 × 40 см',
+        image: silentBirdMain,
+        interiorImages: [
+          silentBirdInterior01,
+          silentBirdInterior02,
+          silentBirdInterior03,
+          silentBirdInterior04,
+          silentBirdInterior05,
+        ],
+      },
+      {
+        id: 'glass-turtle',
+        index: '05',
+        title: 'The Glass Turtle',
+        titleRu: 'Стеклянная черепаха',
+        year: '2026',
+        medium: 'Холст, масло',
+        size: '50 × 40 см',
+        image: glassTurtleMain,
+        // interior/: src/assets/pages/series/notFoundInNature/glassTurtle/interior/
+      },
+      {
+        id: 'shadow-lynx',
+        index: '06',
+        title: 'The Shadow Lynx',
+        titleRu: 'Теневая рысь',
+        year: '2026',
+        medium: 'Холст, масло',
+        size: '50 × 40 см',
+        image: shadowLynxMain,
+        interiorImages: [
+          shadowLynxInterior01,
+          shadowLynxInterior02,
+          shadowLynxInterior03,
+          shadowLynxInterior04,
+          shadowLynxInterior05,
+        ],
+      },
+    ],
+  },
+  {
+    id: 'postponed-for-later',
+    title: 'Postponed For Later',
+    titleRu: 'Отложено на потом',
+    titleRuLines: ['Отложено', 'на потом'],
+    label: 'серия',
+    description:
+      'О желаниях, решениях и версиях себя, отложенных «на потом».',
+    status: 'in-progress',
+    // TODO: src/assets/pages/series/savedForLater/banner.png
+    concept: [
+      'Иногда готовность оказывается не финалом, а паузой — формой, которую уже собрали, но еще не выбрали.',
+    ],
+    detailImages: [],
+    interiorImages: [],
+    works: [
+      {
+        id: 'ready',
+        index: '01',
+        title: 'Ready',
+        titleRu: 'Готова',
+        year: '2026',
+        medium: 'Холст, масло',
+        size: '60 × 70 см',
+        image: readyMain,
+        interiorImages: [
+          readyInterior01,
+          readyInterior02,
+          readyInterior03,
+          readyInterior04,
+        ],
+      },
+      {
+        id: 'almost-out',
+        index: '02',
+        title: 'Almost Out',
+        titleRu: 'Почти вышла',
+        year: '2026',
+        medium: 'Холст, масло',
+        size: '60 × 70 см',
+        image: almostOutMain,
+        interiorImages: [
+          almostOutInterior01,
+          almostOutInterior02,
+          almostOutInterior03,
+          almostOutInterior04,
+        ],
+      },
+      {
+        id: 'in-progress',
+        index: '03',
+        title: 'In Progress',
+        titleRu: 'В процессе',
+        year: '2026',
+        medium: 'Холст, масло',
+        size: '60 × 70 см',
+        image: inProgressMain,
+      },
+      {
+        id: 'settled-in',
+        index: '04',
+        title: 'Settled In',
+        titleRu: 'Обжилась',
+        year: '2026',
+        medium: 'Холст, масло',
+        size: '60 × 70 см',
+        image: settledInMain,
+      },
+      {
+        id: 'no-rush',
+        index: '05',
+        title: 'No Rush',
+        titleRu: 'Не к спеху',
+        year: '2026',
+        medium: 'Холст, масло',
+        size: '60 × 70 см',
+        image: noRushMain,
+      },
+      {
+        id: 'in-the-works',
+        index: '06',
+        title: 'Empty',
+        titleRu: 'Пусто',
+        year: '2026',
+        medium: 'Холст, масло',
+        size: '60 × 70 см',
+        image: emptyMain,
+      },
+    ],
+  },
+  {
     id: 'developer-state',
     title: 'Developer State',
     titleRu: 'Состояние: разработчик',
@@ -208,76 +453,35 @@ export const seriesList: Series[] = [
     ],
   },
   {
-    id: 'postponed-for-later',
-    title: 'Postponed For Later',
-    titleRu: 'Отложено на потом',
-    titleRuLines: ['Отложено', 'на потом'],
+    id: 'outside-series',
+    title: 'Outside the Series',
+    titleRu: 'Вне серии',
     label: 'серия',
-    description:
-      'О желаниях, решениях и версиях себя, отложенных «на потом».',
-    status: 'in-progress',
-    // TODO: src/assets/pages/series/savedForLater/banner.png
-    concept: [
-      'Иногда готовность оказывается не финалом, а паузой — формой, которую уже собрали, но еще не выбрали.',
-    ],
+    description: 'Работы, которые не входят ни в одну серию.',
+    status: 'ready',
+    concept: [],
     detailImages: [],
     interiorImages: [],
     works: [
       {
-        id: 'ready',
+        id: 'cut-to-fit',
         index: '01',
-        title: 'Ready',
-        titleRu: 'Готова',
+        title: 'Cut To Fit',
+        titleRu: 'Подогнать по форме',
         year: '2026',
         medium: 'Холст, масло',
-        size: '60 × 70 см',
-        image: readyMain,
-        interiorImages: [
-          readyInterior01,
-          readyInterior02,
-          readyInterior03,
-          readyInterior04,
-        ],
+        size: '50 × 60 см',
+        image: cutToFitMain,
       },
       {
-        id: 'almost-out',
+        id: 'holding-it-in',
         index: '02',
-        title: 'Almost Out',
-        titleRu: 'Почти вышла',
+        title: 'Holding It In',
+        titleRu: 'Держать в себе',
         year: '2026',
         medium: 'Холст, масло',
-        size: '60 × 70 см',
-        image: almostOutMain,
-      },
-      {
-        id: 'in-progress',
-        index: '03',
-        title: 'In Progress',
-        titleRu: 'В процессе',
-        year: '2026',
-        medium: 'Холст, масло',
-        size: '60 × 70 см',
-        image: inProgressMain,
-      },
-      {
-        id: 'settled-in',
-        index: '04',
-        title: 'Settled In',
-        titleRu: 'Обжилась',
-        year: '2026',
-        medium: 'Холст, масло',
-        size: '60 × 70 см',
-        image: settledInMain,
-      },
-      {
-        id: 'no-rush',
-        index: '05',
-        title: 'No Rush',
-        titleRu: 'Не к спеху',
-        year: '2026',
-        medium: 'Холст, масло',
-        size: '60 × 70 см',
-        image: noRushMain,
+        size: '40 × 60 см',
+        image: holdingItInMain,
       },
     ],
   },
