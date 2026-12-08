@@ -4,7 +4,7 @@
       <div class="featured__intro">
         <p class="featured__label">[ {{ t('home.featuredLabel') }} ]</p>
         <h2 id="featured-title" class="featured__title">{{ t('home.featuredTitle') }}</h2>
-        <RouterLink class="featured__all" to="/works">
+        <RouterLink class="featured__all" to="/series">
           {{ t('home.featuredAll') }}
           <span class="featured__arrow" aria-hidden="true">→</span>
         </RouterLink>

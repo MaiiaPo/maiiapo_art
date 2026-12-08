@@ -36,6 +36,7 @@ const seriesTitlesRu: Record<string, string> = {
   'the-error-of-being-beautiful': 'Ошибка быть красивой',
   'developer-state': 'Состояние: разработчик',
   'postponed-for-later': 'Отложено на потом',
+  'outside-series': 'Вне серии',
 }
 
 const featuredOrder = ['cut-to-fit', 'holding-it-in', 'ready'] as const
@@ -44,7 +45,9 @@ export const featuredWorks: FeaturedWork[] = featuredOrder
   .map((id) => works.find((work) => work.id === id))
   .filter((work): work is NonNullable<typeof work> => Boolean(work))
   .map((work) => {
-    const series = work.seriesId ? getSeriesById(work.seriesId) : undefined
+    const series = work.seriesId
+      ? getSeriesById(work.seriesId)
+      : getSeriesById('outside-series')
 
     return {
       id: work.id,
@@ -58,7 +61,7 @@ export const featuredWorks: FeaturedWork[] = featuredOrder
       image: catalogImages[work.id] ?? work.image,
       to: workPath(work.id),
       seriesTitleRu: series
-        ? (seriesTitlesRu[series.id] ?? series.title)
+        ? (seriesTitlesRu[series.id] ?? series.titleRu ?? series.title)
         : undefined,
       seriesTitleEn: series?.title,
       seriesTo: series ? seriesPath(series.id) : undefined,
