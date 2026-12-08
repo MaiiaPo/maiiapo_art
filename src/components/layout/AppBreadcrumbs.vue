@@ -55,7 +55,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { getSeriesById } from '../../data/series'
+import { getSeriesById, seriesPath } from '../../data/series'
 import { getWorkById } from '../../data/works'
 import { useI18n } from '../../i18n'
 import {
@@ -90,26 +90,29 @@ const crumbs = computed<Crumb[]>(() => {
       ]
     }
     case 'works':
-      return [{ label: t('breadcrumbs.series'), to: '/series' }]
+      return [{ label: t('breadcrumbs.works') }]
     case 'work-detail': {
       const id = route.params.id
       const work = typeof id === 'string' ? getWorkById(id) : undefined
       const series = work?.seriesId ? getSeriesById(work.seriesId) : undefined
-      const crumbs: Crumb[] = [
-        { label: t('breadcrumbs.series'), to: '/series' },
-      ]
-      if (series) {
-        crumbs.push({
-          label: getSeriesDisplayTitle(series, locale.value),
-          to: `/series/${series.id}`,
-        })
-      }
-      crumbs.push({
+      const current = {
         label: work
           ? getWorkDisplayTitle(work, locale.value)
           : t('breadcrumbs.workFallback'),
-      })
-      return crumbs
+      }
+
+      if (series) {
+        return [
+          { label: t('breadcrumbs.series'), to: '/series' },
+          {
+            label: getSeriesDisplayTitle(series, locale.value),
+            to: seriesPath(series.id),
+          },
+          current,
+        ]
+      }
+
+      return [{ label: t('breadcrumbs.works'), to: '/works' }, current]
     }
     case 'about':
       return [{ label: t('breadcrumbs.about') }]
@@ -129,7 +132,7 @@ const crumbs = computed<Crumb[]>(() => {
 .app-breadcrumbs {
   padding: 12px 40px 14px;
   border-top: 1px solid #d8d8d8;
-  background: #f3f3f3;
+  background: #fff;
   color: #151515;
   font-family: "Inter", sans-serif;
 }

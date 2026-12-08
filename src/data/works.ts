@@ -3,8 +3,9 @@
  *
  * Как добавить картинки на страницу работы:
  * 1. Серия: src/assets/pages/series/{SeriesFolder}/{workFolder}/main.png + detail1.png...
- * 2. Импортируйте main сверху и укажите в поле image
- * 3. detail* подхватятся автоматически (см. workDetailFolderById)
+ * 2. Без серии: src/assets/pages/works/{workFolder}/main.JPG + detail1.JPG...
+ * 3. Импортируйте main сверху и укажите в поле image
+ * 4. detail* подхватятся автоматически (см. workDetailFolderById)
  */
 
 import cutToFit from '../assets/pages/series/outsideTheSeries/cutToFit/main.png'
@@ -14,17 +15,24 @@ import almostOut from '../assets/pages/series/savedForLater/almostOut/main.png'
 import inProgress from '../assets/pages/series/savedForLater/inProgress/main.png'
 import settledIn from '../assets/pages/series/savedForLater/settledIn/main.png'
 import noRush from '../assets/pages/series/savedForLater/noRush/main.png'
+import empty from '../assets/pages/series/savedForLater/empty/main.png'
 import stillDesired from '../assets/pages/series/theErrorOfTheBeautiful/stillDesired/main.png'
 import lovedInPieces from '../assets/pages/series/theErrorOfTheBeautiful/lovedInPieces/main.png'
 import losingMyShape from '../assets/pages/series/theErrorOfTheBeautiful/losingMyShape/main.png'
 import stackOfThoughts from '../assets/pages/series/developerState/stackOfThoughts/main.png'
 import mergeConflict from '../assets/pages/series/developerState/mergeConflict/main.png'
 import developerStateWork from '../assets/pages/series/developerState/developerState/main.png'
+import spiralFerret from '../assets/pages/series/notFoundInNature/spiralFerret/main.png'
+import doubleFish from '../assets/pages/series/notFoundInNature/doubleFish/main.png'
+import ribbonHare from '../assets/pages/series/notFoundInNature/ribbonHare/main.png'
+import silentBird from '../assets/pages/series/notFoundInNature/silentBird/main.png'
+import glassTurtle from '../assets/pages/series/notFoundInNature/glassTurtle/main.png'
+import shadowLynx from '../assets/pages/series/notFoundInNature/shadowLynx/main.png'
 import { getSeriesById } from './series'
 
 /** detail1, detail2... из папок работ (серии и standalone) */
 const workDetailImages = import.meta.glob(
-  '../assets/pages/series/**/detail*.{png,PNG,jpg,JPG,jpeg,JPEG}',
+  '../assets/pages/{series,works}/**/detail*.{png,PNG,jpg,JPG,jpeg,JPEG}',
   { eager: true, import: 'default' },
 ) as Record<string, string>
 
@@ -41,11 +49,18 @@ const workDetailFolderById: Record<string, string> = {
   'in-progress': 'series/savedForLater/inProgress',
   'settled-in': 'series/savedForLater/settledIn',
   'no-rush': 'series/savedForLater/noRush',
+  'in-the-works': 'series/savedForLater/empty',
   'stack-of-thoughts': 'series/developerState/stackOfThoughts',
   'merge-conflict': 'series/developerState/mergeConflict',
   'developer-state': 'series/developerState/developerState',
   'cut-to-fit': 'series/outsideTheSeries/cutToFit',
   'holding-it-in': 'series/outsideTheSeries/holdingItIn',
+  'spiral-ferret': 'series/notFoundInNature/spiralFerret',
+  'double-fish': 'series/notFoundInNature/doubleFish',
+  'ribbon-hare': 'series/notFoundInNature/ribbonHare',
+  'silent-bird': 'series/notFoundInNature/silentBird',
+  'glass-turtle': 'series/notFoundInNature/glassTurtle',
+  'shadow-lynx': 'series/notFoundInNature/shadowLynx',
 }
 
 function getWorkDetails(workId: string): string[] {
@@ -100,12 +115,12 @@ export const works: Work[] = [
     year: 2026,
     size: '50 × 100 см',
     medium: 'Холст, масло',
-    price: 85000,
+    price: 60000,
     status: 'available',
     seriesId: 'the-error-of-being-beautiful',
     image: stillDesired,
     description:
-      'Она уже не выглядит цельной и идеальной, но все еще остается желанной. Мне здесь важен этот странный момент: образ уже начал ломаться, а привычный взгляд все равно продолжает искать в нем красоту и привлекательность.',
+      'Она уже не выглядит цельной и идеальной, но всё ещё остаётся желанной.\n\nМне здесь важен этот странный момент: образ начинает ломаться, а взгляд всё равно ищет в нём красоту и привлекательность.',
     featured: false,
   },
   {
@@ -115,12 +130,12 @@ export const works: Work[] = [
     year: 2026,
     size: '50 × 100 см',
     medium: 'Холст, масло',
-    price: 85000,
+    price: 60000,
     status: 'available',
     seriesId: 'the-error-of-being-beautiful',
     image: lovedInPieces,
     description:
-      'Иногда человека замечают не целиком, а по частям. Отдельный жест, линия тела, деталь внешности вдруг становятся важнее всего остального. Эта работа как раз про такой взгляд, который выбирает фрагменты и собирает из них свой образ.',
+      'Иногда человека замечают не целиком, а по частям. Отдельный жест, линия тела или деталь внешности вдруг становятся важнее всего остального.\n\nЭта работа — о взгляде, который выбирает отдельные фрагменты и именно из них складывает представление о человеке.',
     featured: false,
   },
   {
@@ -130,12 +145,12 @@ export const works: Work[] = [
     year: 2026,
     size: '50 × 100 см',
     medium: 'Холст, масло',
-    price: 85000,
+    price: 60000,
     status: 'available',
     seriesId: 'the-error-of-being-beautiful',
     image: losingMyShape,
     description:
-      'Здесь фигура уже не старается оставаться правильной и собранной. Она смещается, меняется, будто выходит из формы, в которую ее пытались поместить. И в этом для меня есть не только потеря, но и ощущение свободы.',
+      'Здесь фигура уже не старается сохранять правильную форму. Она смещается, меняется, будто выходит из рамок, в которые её пытались поместить.\n\nИ в этом для меня есть не только потеря, но и ощущение свободы.',
     featured: false,
   },
   {
@@ -190,11 +205,12 @@ export const works: Work[] = [
     year: 2026,
     size: '60 × 70 см',
     medium: 'Холст, масло',
-    price: 0,
-    status: 'in-progress',
+    price: 22000,
+    status: 'available',
     seriesId: 'postponed-for-later',
     image: almostOut,
-    listed: false,
+    description:
+      '«Почти вышла» — когда назад уже не хочется, а вперёд всё ещё немного страшно.\n\nТы уже начала выбираться из привычного состояния, но оно неожиданно оказывается очень удобным и цепким.\n\nДо выхода осталось совсем чуть-чуть. Наверное.',
   },
   {
     id: 'in-progress',
@@ -233,6 +249,19 @@ export const works: Work[] = [
     status: 'in-progress',
     seriesId: 'postponed-for-later',
     image: noRush,
+    listed: false,
+  },
+  {
+    id: 'in-the-works',
+    index: '14',
+    title: 'Empty',
+    year: 2026,
+    size: '60 × 70 см',
+    medium: 'Холст, масло',
+    price: 0,
+    status: 'in-progress',
+    seriesId: 'postponed-for-later',
+    image: empty,
     listed: false,
   },
   {
@@ -276,6 +305,90 @@ export const works: Work[] = [
     image: developerStateWork,
     description:
       'Рабочие состояния становятся почти интерфейсом личности, переключаясь также быстро, как режимы программы.',
+  },
+  {
+    id: 'spiral-ferret',
+    index: '15',
+    title: 'The Spiral Ferret',
+    year: 2026,
+    size: '30 × 30 см',
+    medium: 'Холст, масло',
+    price: 14000,
+    status: 'available',
+    seriesId: 'not-found-in-nature',
+    image: spiralFerret,
+    description:
+      'Тело Спирального хорька закручивается внутрь себя и будто не имеет настоящего конца. Он движется по собственной форме, каждый раз возвращаясь туда, откуда начал.\n\nЭто существо про повторение: мыслей, привычек, решений, знакомых сценариев. Кажется, что движение продолжается, но маршрут постепенно превращается в круг.\n\nСпиральный хорёк не потерял дорогу. У его дороги просто нет конца.',
+  },
+  {
+    id: 'double-fish',
+    index: '16',
+    title: 'The Double Fish',
+    year: 2026,
+    size: '30 × 30 см',
+    medium: 'Холст, масло',
+    price: 14000,
+    status: 'available',
+    seriesId: 'not-found-in-nature',
+    image: doubleFish,
+    description:
+      'Двурыба состоит из двух рыб, которые существуют только вместе. Они движутся по одному кругу, повторяют и продолжают друг друга, но при этом остаются разными.\n\nНевозможно точно определить, где заканчивается одна и начинается другая. Их формы переплетаются и собираются в единое целое.\n\nЭто существо про близость, в которой граница между «я» и «мы» становится почти незаметной.\n\nДвурыба всегда одна и всегда двое.',
+  },
+  {
+    id: 'ribbon-hare',
+    index: '17',
+    title: 'The Ribbon Hare',
+    year: 2026,
+    size: '40 × 30 см',
+    medium: 'Холст, масло',
+    price: 15000,
+    status: 'available',
+    seriesId: 'not-found-in-nature',
+    image: ribbonHare,
+    description:
+      'Ленточный заяц — существо, чья форма никогда не остаётся окончательной. Его длинные уши и тело словно продолжаются в ленты, которые изгибаются, переплетаются и выходят за привычные границы.\n\nКажется, что ещё мгновение, и он снова станет немного другим. Его невозможно увидеть дважды в одной и той же форме.\n\nЭто существо про изменчивость и невозможность однажды окончательно определить себя.\n\nЛенточный заяц не сохраняет один и тот же силуэт дважды.',
+  },
+  {
+    id: 'silent-bird',
+    index: '18',
+    title: 'The Silent Bird',
+    year: 2026,
+    size: '50 × 40 см',
+    medium: 'Холст, масло',
+    price: 17000,
+    status: 'available',
+    seriesId: 'not-found-in-nature',
+    image: silentBird,
+    description:
+      'Безмолвная птица почти не издаёт звуков. Вместо этого её оперение покрыто глазами, каждый из которых смотрит в своём направлении.\n\nОна замечает то, что обычно проходит мимо, и словно собирает мир не голосом, а взглядом.\n\nЭто существо про молчание, которое не означает отсутствия реакции. Иногда тот, кто говорит меньше, видит больше.\n\nБезмолвная птица видит больше, чем может рассказать.',
+  },
+  {
+    id: 'glass-turtle',
+    index: '19',
+    title: 'The Glass Turtle',
+    year: 2026,
+    size: '50 × 40 см',
+    medium: 'Холст, масло',
+    price: 17000,
+    status: 'available',
+    seriesId: 'not-found-in-nature',
+    image: glassTurtle,
+    description:
+      'Стеклянная черепаха носит внутри панциря собственный маленький мир. Он виден снаружи, но принадлежит только ей.\n\nВнутри могут расти растения, появляться вода, камни и другие следы жизни. Куда бы черепаха ни двигалась, всё это путешествует вместе с ней.\n\nЭто существо про то, что внутреннее невозможно оставить где-то отдельно от себя. Оно всегда приезжает вместе с нами.\n\nСтеклянная черепаха всегда несёт свой мир с собой.',
+  },
+  {
+    id: 'shadow-lynx',
+    index: '20',
+    title: 'The Shadow Lynx',
+    year: 2026,
+    size: '50 × 40 см',
+    medium: 'Холст, масло',
+    price: 17000,
+    status: 'available',
+    seriesId: 'not-found-in-nature',
+    image: shadowLynx,
+    description:
+      'Теневая рысь никогда не появляется одна. Рядом с ней всегда возникает вторая фигура, похожая на тень, но живущая немного по своим правилам.\n\nИногда двойник повторяет движение рыси, иногда задерживается или выбирает другое положение. Со временем становится трудно понять, какая из двух фигур появилась первой.\n\nЭто существо про вторую версию себя, которая существует рядом и постепенно перестаёт быть просто отражением.\n\nТеневая рысь всегда существует в двух экземплярах.',
   },
 ]
 

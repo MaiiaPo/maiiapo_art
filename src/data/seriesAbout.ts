@@ -1,11 +1,11 @@
 import aboutSeriesImage from '../assets/pages/series/theErrorOfTheBeautiful/aboutSeries.png'
 import developerStateAboutImage from '../assets/pages/series/developerState/aboutSeries.png'
 import postponedAboutImage from '../assets/pages/series/savedForLater/aboutSeries.png'
+import notFoundAboutImage from '../assets/pages/series/notFoundInNature/aboutSeries.png'
 import outsideTheSeriesAboutImage from '../assets/pages/series/outsideTheSeries/aboutSeries.JPG'
 
 export type SeriesAbout = {
-  /** Если нет — блок «О серии» без левого изображения */
-  image?: string
+  image: string
   imageAlt: string
   label: string
   titleLines: string[]
@@ -20,13 +20,16 @@ export const seriesAboutById: Record<string, SeriesAbout> = {
     label: 'О серии',
     titleLines: ['Красота', 'всегда', 'в процессе.'],
     paragraphs: [
-      'Эта серия — о воплощении и разрушении идеалов. О теле, которое постоянно оценивают, сравнивают, корректируют. О желании быть принятой — и о свободе быть разной.',
-      'Фигуры в работах собраны из фрагментов, как отражение современного опыта: мы существуем между ролями, форматами и ожиданиями. Но даже в этой фрагментированности остается движение, сила и жизнь.',
+      'Эта серия картин — о попытке соответствовать идеалу и о том, что происходит, когда идеальная форма начинает разрушаться. О теле, которое оценивают, сравнивают и пытаются исправить. О желании нравиться — и о праве выглядеть по-разному.',
+      'Фигуры в работах собраны из фрагментов. Они меняются, распадаются и складываются заново — так же, как меняется наше представление о себе.',
+      'И даже когда идеальная форма исчезает, остаются движение, сила и жизнь.',
     ],
     quoteLines: [
       'Красота',
       'не статична.',
-      'Она ломается,',
+      '',
+      'Она меняется,',
+      'теряет форму —',
       'и в этом есть',
       'свобода.',
     ],
@@ -62,6 +65,22 @@ export const seriesAboutById: Record<string, SeriesAbout> = {
       'Планы не исчезают,',
       'они ждут статуса',
       '«сейчас».',
+    ],
+  },
+  'not-found-in-nature': {
+    image: notFoundAboutImage,
+    imageAlt: 'О серии Not Found in Nature',
+    label: 'О серии',
+    titleLines: ['Природа', 'не предусмотрела.'],
+    paragraphs: [
+      'Это бестиарий человеческих состояний, переведённых на язык фантастической природы. Серия о вымышленных животных, чья анатомия подчиняется не законам биологии, а ощущениям, состояниям и внутренним противоречиям.',
+    ],
+    quoteLines: [
+      'В природе',
+      'не встречаются.',
+      '',
+      'В людях —',
+      'постоянно',
     ],
   },
   'outside-the-series': {

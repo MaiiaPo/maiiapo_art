@@ -2,15 +2,13 @@
   <section class="series-about" aria-labelledby="series-about-title">
     <div
       class="series-about__inner"
-      :class="{ 'series-about__inner--no-visual': !about.image }"
+      :class="{ 'series-about__inner--text': !about.image }"
     >
       <div v-if="about.image" class="series-about__visual">
-        <LazyImage
+        <img
           class="series-about__img"
-          fill
           :src="about.image"
           :alt="about.imageAlt"
-          object-fit="cover"
         />
       </div>
 
@@ -52,7 +50,6 @@
 
 <script setup lang="ts">
 import type { SeriesAbout } from '../../data/seriesAbout'
-import LazyImage from '../ui/LazyImage.vue'
 
 defineProps<{
   about: SeriesAbout
@@ -74,19 +71,21 @@ defineProps<{
   margin-inline: auto;
 }
 
-.series-about__inner--no-visual {
+.series-about__inner--text {
   grid-template-columns: minmax(0, 1fr);
 }
 
 .series-about__visual {
   min-width: 0;
-  min-height: 280px;
 }
 
 .series-about__img {
+  display: block;
   width: 100%;
   height: 100%;
   max-height: 520px;
+  object-fit: cover;
+  object-position: center;
 }
 
 .series-about__content {
@@ -133,6 +132,7 @@ defineProps<{
 
 .series-about__title-line {
   display: block;
+  min-height: 1.05em;
 }
 
 .series-about__text {
@@ -166,6 +166,7 @@ defineProps<{
 
 .series-about__quote-line {
   display: block;
+  min-height: 1.15em;
 }
 
 @media (max-width: 900px) {

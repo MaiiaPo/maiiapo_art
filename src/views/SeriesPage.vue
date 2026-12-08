@@ -20,8 +20,8 @@
           :key="item.id"
           class="series-list__item"
         >
-          <RouterLink class="series-list__row" :to="seriesPath(item.id)">
-            <div class="series-list__copy">
+          <div class="series-list__row">
+            <RouterLink class="series-list__copy" :to="seriesPath(item.id)">
               <div class="series-list__titles">
                 <span class="series-list__index">{{ padIndex(index) }} —</span>
                 <h2 class="series-list__name-ru">
@@ -36,27 +36,49 @@
                 {{ t('series.viewSeries') }}
                 <span class="series-list__cta-arrow" aria-hidden="true">→</span>
               </span>
+            </RouterLink>
+
+            <div class="series-list__gallery">
+              <ul class="series-list__thumbs">
+                <li
+                  v-for="work in previewWorks(item)"
+                  :key="`${item.id}-${work.id}`"
+                  class="series-list__thumb-wrap"
+                >
+                  <img
+                    v-if="work.image"
+                    class="series-list__thumb"
+                    :src="work.image"
+                    :alt="work.title"
+                  />
+                  <div v-else class="series-list__thumb series-list__thumb--empty" />
+                </li>
+              </ul>
+
+              <div
+                v-if="canPreviewScroll(item)"
+                class="series-list__thumbs-nav"
+              >
+                <button
+                  class="series-list__thumbs-arrow"
+                  type="button"
+                  aria-label="Предыдущие работы"
+                  @click="shiftPreview(item, -1)"
+                >
+                  ←
+                </button>
+                <button
+                  class="series-list__thumbs-arrow"
+                  type="button"
+                  aria-label="Следующие работы"
+                  @click="shiftPreview(item, 1)"
+                >
+                  →
+                </button>
+              </div>
             </div>
 
-            <ul class="series-list__thumbs" aria-hidden="true">
-              <li
-                v-for="(work, thumbIndex) in previewWorks(item)"
-                :key="`${item.id}-${thumbIndex}`"
-                class="series-list__thumb-wrap"
-                :class="{ 'series-list__thumb-wrap--empty': !work?.image }"
-              >
-                <LazyImage
-                  v-if="work?.image"
-                  class="series-list__thumb"
-                  fill
-                  :src="work.image"
-                  :alt="work.title"
-                  object-fit="contain"
-                />
-              </li>
-            </ul>
-
-            <div class="series-list__aside">
+            <RouterLink class="series-list__aside" :to="seriesPath(item.id)">
               <dl class="series-list__meta">
                 <div class="series-list__meta-row">
                   <dt>{{ t('series.years') }}</dt>
@@ -81,8 +103,8 @@
                   </dd>
                 </div>
               </dl>
-            </div>
-          </RouterLink>
+            </RouterLink>
+          </div>
         </li>
       </ul>
     </div>
@@ -90,6 +112,7 @@
 </template>
 
 <script setup lang="ts">
+import { reactive } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
   formatSeriesYears,
@@ -99,7 +122,6 @@ import {
   type Series,
   type SeriesWork,
 } from '../data/series'
-import LazyImage from '../components/ui/LazyImage.vue'
 import {
   formatWorksCountLocalized,
   localizeMedium,
@@ -109,12 +131,37 @@ import { getSeriesDescription } from '../i18n/content'
 
 const { t, tList, isEn, locale } = useI18n()
 
+const previewPageSize = 3
+const previewOffsetById = reactive<Record<string, number>>({})
+
 function padIndex(index: number): string {
   return String(index + 1).padStart(2, '0')
 }
 
-function previewWorks(series: Series): (SeriesWork | undefined)[] {
-  return [0, 1, 2].map((index) => series.works[index])
+function previewSource(series: Series): SeriesWork[] {
+  return series.works
+}
+
+function previewWorks(series: Series): SeriesWork[] {
+  const source = previewSource(series)
+  const offset = previewOffsetById[series.id] ?? 0
+  return source.slice(offset, offset + previewPageSize)
+}
+
+function canPreviewScroll(series: Series): boolean {
+  return previewSource(series).length > previewPageSize
+}
+
+function shiftPreview(series: Series, delta: number) {
+  const total = previewSource(series).length
+  if (total <= previewPageSize) return
+
+  const maxOffset = total - previewPageSize
+  const current = previewOffsetById[series.id] ?? 0
+  let next = current + delta
+  if (next < 0) next = maxOffset
+  if (next > maxOffset) next = 0
+  previewOffsetById[series.id] = next
 }
 </script>
 
@@ -195,10 +242,9 @@ function previewWorks(series: Series): (SeriesWork | undefined)[] {
   align-items: stretch;
   padding: 36px 0;
   color: inherit;
-  text-decoration: none;
 }
 
-.series-list__row:hover .series-list__cta {
+.series-list__copy:hover .series-list__cta {
   opacity: 0.7;
 }
 
@@ -206,6 +252,8 @@ function previewWorks(series: Series): (SeriesWork | undefined)[] {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  color: inherit;
+  text-decoration: none;
 }
 
 .series-list__titles {
@@ -282,6 +330,14 @@ function previewWorks(series: Series): (SeriesWork | undefined)[] {
   line-height: 1;
 }
 
+.series-list__gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  align-self: start;
+}
+
 .series-list__thumbs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -289,29 +345,61 @@ function previewWorks(series: Series): (SeriesWork | undefined)[] {
   margin: 0;
   padding: 0;
   list-style: none;
-  height: 100%;
-  align-self: stretch;
+}
+
+.series-list__thumbs-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.series-list__thumbs-arrow {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #2a2a2a;
+  border-radius: 50%;
+  background: transparent;
+  color: #151515;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.series-list__thumbs-arrow:hover {
+  background: #151515;
+  color: #f3f3f3;
 }
 
 .series-list__thumb-wrap {
   min-width: 0;
-  min-height: 0;
   display: flex;
   align-items: center;
   justify-content: center;
+  aspect-ratio: 1 / 1;
   padding: 12px;
   box-sizing: border-box;
+  overflow: hidden;
   background: #e8e8e8;
 }
 
-.series-list__thumb-wrap--empty {
-  padding: 0;
-  background: transparent;
-}
-
 .series-list__thumb {
+  display: block;
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.series-list__thumb--empty {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #dcdcdc 0%, #c4c4c4 55%, #b0b0b0 100%);
 }
 
 .series-list__aside {
@@ -319,6 +407,8 @@ function previewWorks(series: Series): (SeriesWork | undefined)[] {
   flex-direction: column;
   align-items: flex-start;
   min-height: 100%;
+  color: inherit;
+  text-decoration: none;
 }
 
 .series-list__meta {
@@ -353,15 +443,8 @@ function previewWorks(series: Series): (SeriesWork | undefined)[] {
     gap: 24px;
   }
 
-  .series-list__thumbs {
+  .series-list__gallery {
     grid-column: 1 / -1;
-    height: auto;
-    min-height: 0;
-  }
-
-  .series-list__thumb-wrap {
-    aspect-ratio: 3 / 4;
-    padding: 8px;
   }
 
   .series-list__aside {
@@ -396,15 +479,8 @@ function previewWorks(series: Series): (SeriesWork | undefined)[] {
     padding: 28px 0;
   }
 
-  .series-list__thumbs {
-    max-width: none;
-    width: 100%;
-    gap: 6px;
-  }
-
-  .series-list__thumb-wrap {
-    padding: 4px;
-    aspect-ratio: 2 / 3;
+  .series-list__gallery {
+    max-width: 320px;
   }
 
   .series-list__aside {

@@ -30,7 +30,6 @@
         <h2 id="series-process-title" class="series-process__title">
           {{ processTitle }}
         </h2>
-        <p class="series-process__text">{{ processText }}</p>
       </div>
 
       <div class="series-process__gallery-wrap">
@@ -40,13 +39,18 @@
             :key="`${pageIndex}-${index}`"
             class="series-process__frame"
           >
-            <LazyImage
-              class="series-process__img"
-              fill
-              :src="image"
-              :alt="`Процесс серии, кадр ${pageIndex * pageSize + index + 1}`"
-              object-fit="cover"
-            />
+            <button
+              class="series-process__zoom"
+              type="button"
+              aria-label="Увеличить изображение"
+              @click="openLightbox(pageIndex * pageSize + index)"
+            >
+              <img
+                class="series-process__img"
+                :src="image"
+                :alt="`Процесс серии, кадр ${pageIndex * pageSize + index + 1}`"
+              />
+            </button>
           </figure>
         </div>
 
@@ -59,7 +63,7 @@
               class="series-process__arrow"
               type="button"
               aria-label="Предыдущие кадры"
-              @click="prev"
+              @click="prevPage"
             >
               ←
             </button>
@@ -67,7 +71,7 @@
               class="series-process__arrow"
               type="button"
               aria-label="Следующие кадры"
-              @click="next"
+              @click="nextPage"
             >
               →
             </button>
@@ -75,14 +79,64 @@
         </div>
       </div>
     </div>
+
+    <Teleport to="body">
+      <div
+        v-if="lightboxOpen && lightboxCurrent"
+        class="series-process-lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Просмотр изображения"
+        @click.self="closeLightbox"
+      >
+        <button
+          class="series-process-lightbox__close"
+          type="button"
+          aria-label="Закрыть"
+          @click="closeLightbox"
+        >
+          ×
+        </button>
+
+        <button
+          class="series-process-lightbox__arrow series-process-lightbox__arrow--prev"
+          type="button"
+          aria-label="Предыдущее изображение"
+          :disabled="process.images.length < 2"
+          @click="prevLightbox"
+        >
+          ←
+        </button>
+
+        <div class="series-process-lightbox__stage">
+          <img
+            class="series-process-lightbox__img"
+            :src="lightboxCurrent"
+            :alt="`Процесс серии, кадр ${lightboxPaddedIndex}`"
+          />
+          <p v-if="process.images.length > 1" class="series-process-lightbox__counter">
+            {{ lightboxPaddedIndex }} / {{ lightboxPaddedTotal }}
+          </p>
+        </div>
+
+        <button
+          class="series-process-lightbox__arrow series-process-lightbox__arrow--next"
+          type="button"
+          aria-label="Следующее изображение"
+          :disabled="process.images.length < 2"
+          @click="nextLightbox"
+        >
+          →
+        </button>
+      </div>
+    </Teleport>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onUnmounted, ref, watch } from 'vue'
 import type { SeriesProcess } from '../../data/seriesProcess'
 import { useI18n } from '../../i18n'
-import LazyImage from '../ui/LazyImage.vue'
 
 const props = defineProps<{
   process: SeriesProcess
@@ -92,6 +146,8 @@ const { t } = useI18n()
 
 const pageSize = 4
 const pageIndex = ref(0)
+const lightboxOpen = ref(false)
+const lightboxIndex = ref(0)
 
 const isTeaser = computed(
   () => (props.process.variant ?? 'gallery') === 'teaser',
@@ -128,19 +184,81 @@ const paddedTotal = computed(() =>
   String(pageCount.value).padStart(2, '0'),
 )
 
-function prev() {
+const lightboxCurrent = computed(
+  () => props.process.images[lightboxIndex.value],
+)
+const lightboxPaddedIndex = computed(() =>
+  String(lightboxIndex.value + 1).padStart(2, '0'),
+)
+const lightboxPaddedTotal = computed(() =>
+  String(Math.max(props.process.images.length, 1)).padStart(2, '0'),
+)
+
+watch(
+  () => props.process.images,
+  () => {
+    pageIndex.value = 0
+    closeLightbox()
+  },
+)
+
+watch(lightboxOpen, (open) => {
+  document.body.style.overflow = open ? 'hidden' : ''
+})
+
+function onKeydown(event: KeyboardEvent) {
+  if (!lightboxOpen.value) return
+  if (event.key === 'Escape') {
+    closeLightbox()
+    return
+  }
+  if (event.key === 'ArrowLeft') prevLightbox()
+  if (event.key === 'ArrowRight') nextLightbox()
+}
+
+window.addEventListener('keydown', onKeydown)
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', onKeydown)
+  document.body.style.overflow = ''
+})
+
+function prevPage() {
   pageIndex.value =
     (pageIndex.value - 1 + pageCount.value) % pageCount.value
 }
 
-function next() {
+function nextPage() {
   pageIndex.value = (pageIndex.value + 1) % pageCount.value
+}
+
+function openLightbox(index: number) {
+  lightboxIndex.value = index
+  lightboxOpen.value = true
+}
+
+function closeLightbox() {
+  lightboxOpen.value = false
+}
+
+function prevLightbox() {
+  if (props.process.images.length < 2) return
+  lightboxIndex.value =
+    (lightboxIndex.value - 1 + props.process.images.length) %
+    props.process.images.length
+}
+
+function nextLightbox() {
+  if (props.process.images.length < 2) return
+  lightboxIndex.value =
+    (lightboxIndex.value + 1) % props.process.images.length
 }
 </script>
 
 <style scoped>
 .series-process {
-  padding: 56px 40px;
+  padding: 48px 40px 64px;
+  background: #f3f3f3;
   color: #151515;
 }
 
@@ -227,8 +345,8 @@ function next() {
 
 .series-process__inner {
   display: grid;
-  grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.35fr);
-  gap: 40px 48px;
+  grid-template-columns: minmax(280px, 0.7fr) minmax(0, 1.3fr);
+  gap: 32px 28px;
   align-items: start;
   max-width: 1200px;
   margin-inline: auto;
@@ -238,26 +356,28 @@ function next() {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  min-width: 0;
   padding-top: 8px;
 }
 
 .series-process__label {
-  margin: 0 0 22px;
+  margin: 0 0 18px;
+  font-family: "Inter", sans-serif;
   font-size: 12px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #777;
+  color: #888;
 }
 
 .series-process__title {
-  margin: 0 0 22px;
-  max-width: 12ch;
+  margin: 0;
   font-family: "Oswald", sans-serif;
-  font-size: clamp(28px, 3.4vw, 42px);
+  font-size: clamp(24px, 2.6vw, 36px);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.02em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .series-process__title::after {
@@ -269,14 +389,6 @@ function next() {
   background: #d51d78;
 }
 
-.series-process__text {
-  margin: 0;
-  max-width: 34ch;
-  font-size: 15px;
-  line-height: 1.55;
-  color: #444;
-}
-
 .series-process__gallery-wrap {
   min-width: 0;
 }
@@ -284,7 +396,7 @@ function next() {
 .series-process__gallery {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
   outline: none;
 }
 
@@ -292,13 +404,27 @@ function next() {
   margin: 0;
   min-width: 0;
   overflow: hidden;
-  background: #e4e4e4;
+  background: #e8e8e8;
   aspect-ratio: 3 / 4;
 }
 
-.series-process__img {
+.series-process__zoom {
+  display: block;
   width: 100%;
   height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.series-process__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .series-process__nav {
@@ -344,9 +470,86 @@ function next() {
   color: #f3f3f3;
 }
 
+.series-process-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 16px;
+  background: rgba(10, 10, 10, 0.88);
+  box-sizing: border-box;
+}
+
+.series-process-lightbox__stage {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.series-process-lightbox__img {
+  display: block;
+  max-width: min(86vw, 1400px);
+  max-height: 86vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.series-process-lightbox__counter {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: #c8c8c8;
+}
+
+.series-process-lightbox__arrow {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(17, 17, 17, 0.55);
+  color: #fff;
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.series-process-lightbox__arrow:hover:not(:disabled) {
+  border-color: #fff;
+}
+
+.series-process-lightbox__arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.series-process-lightbox__close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 36px;
+  line-height: 1;
+  cursor: pointer;
+}
+
 @media (max-width: 900px) {
   .series-process {
-    padding: 40px 20px;
+    padding: 36px 20px 48px;
   }
 
   .series-process--teaser {
@@ -378,15 +581,15 @@ function next() {
 
   .series-process__inner {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 32px;
+  }
+
+  .series-process__copy {
+    max-width: none;
   }
 
   .series-process__title {
-    max-width: none;
-  }
-
-  .series-process__text {
-    max-width: none;
+    white-space: normal;
   }
 
   .series-process__gallery {

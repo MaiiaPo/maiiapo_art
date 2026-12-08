@@ -59,7 +59,7 @@ export const featuredWorks: FeaturedWork[] = featuredOrder
       image: catalogImages[work.id] ?? work.image,
       to: workPath(work.id),
       seriesTitleRu: series
-        ? (seriesTitlesRu[series.id] ?? series.title)
+        ? (seriesTitlesRu[series.id] ?? series.titleRu ?? series.title)
         : undefined,
       seriesTitleEn: series?.title,
       seriesTo: series ? seriesPath(series.id) : undefined,

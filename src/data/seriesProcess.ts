@@ -1,5 +1,3 @@
-import postponedDraftCover from '../assets/pages/series/savedForLater/draft/01.png'
-
 export type SeriesProcessVariant = 'gallery' | 'teaser'
 
 export type SeriesProcess = {
@@ -16,6 +14,28 @@ export type SeriesProcess = {
 const errorSeriesDraftImages = Object.entries(
   import.meta.glob(
     '../assets/pages/series/theErrorOfTheBeautiful/draft/*.{jpg,JPG,jpeg,JPEG,png,PNG}',
+    { eager: true, import: 'default' },
+  ) as Record<string, string>,
+)
+  .sort(([a], [b]) =>
+    a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }),
+  )
+  .map(([, url]) => url)
+
+const notFoundInNatureDraftImages = Object.entries(
+  import.meta.glob(
+    '../assets/pages/series/notFoundInNature/draft/*.{jpg,JPG,jpeg,JPEG,png,PNG}',
+    { eager: true, import: 'default' },
+  ) as Record<string, string>,
+)
+  .sort(([a], [b]) =>
+    a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }),
+  )
+  .map(([, url]) => url)
+
+const postponedDraftImages = Object.entries(
+  import.meta.glob(
+    '../assets/pages/series/savedForLater/draft/*.{jpg,JPG,jpeg,JPEG,png,PNG}',
     { eager: true, import: 'default' },
   ) as Record<string, string>,
 )
@@ -61,13 +81,19 @@ export const seriesProcessById: Record<string, SeriesProcess> = {
     images: developerStateDraftImages,
     variant: 'gallery',
   },
+  'not-found-in-nature': {
+    label: 'Процесс',
+    title: 'Как собиралась серия',
+    text: 'От первого наброска до момента, когда больше уже нечего исправлять',
+    images: notFoundInNatureDraftImages,
+    variant: 'gallery',
+  },
   'postponed-for-later': {
     label: 'Процесс',
-    title: 'Скоро появится',
-    text: 'Новые кадры из мастерской, этапы и детали создания серии.',
-    images: [],
-    variant: 'teaser',
-    coverImage: postponedDraftCover,
+    title: 'Как собиралась серия',
+    text: 'От первого наброска до момента, когда больше уже нечего исправлять',
+    images: postponedDraftImages,
+    variant: 'gallery',
   },
   'outside-the-series': {
     label: 'Процесс',

@@ -18,137 +18,19 @@
         <p v-if="worksMeta" class="series-hero__meta">{{ worksMeta }}</p>
       </div>
 
-      <div
-        v-if="isFeaturedLayout"
-        class="series-hero__gallery series-hero__gallery--featured"
-      >
-        <article
-          v-if="featuredWork"
-          class="series-hero__work series-hero__work--featured"
-        >
-          <RouterLink
-            class="series-hero__work-link"
-            :to="workPath(featuredWork.id)"
-          >
-            <div class="series-hero__work-media">
-              <LazyImage
-                v-if="featuredWork.image"
-                class="series-hero__work-img"
-                fill
-                eager
-                :src="featuredWork.image"
-                :alt="workLabel(featuredWork)"
-                object-fit="contain"
-              />
-              <div
-                v-else
-                class="series-hero__work-placeholder"
-                aria-hidden="true"
-              />
-            </div>
-
-            <h2 class="series-hero__work-title">
-              <span class="series-hero__work-title-ru">
-                {{ workLabel(featuredWork) }}
-              </span>
-              <span v-if="workSub(featuredWork)" class="series-hero__work-title-en">
-                {{ workSub(featuredWork) }}
-              </span>
-            </h2>
-
-            <span class="series-hero__work-cta">Смотреть →</span>
-          </RouterLink>
-        </article>
-
-        <div class="series-hero__side">
-          <ul class="series-hero__grid-row">
-            <li
-              v-for="work in gridWorksTop"
-              :key="work.id"
-              class="series-hero__work"
-            >
-              <RouterLink class="series-hero__work-link" :to="workPath(work.id)">
-                <div class="series-hero__work-media">
-                  <LazyImage
-                    v-if="work.image"
-                    class="series-hero__work-img"
-                    fill
-                    :src="work.image"
-                    :alt="workLabel(work)"
-                    object-fit="contain"
-                  />
-                  <div
-                    v-else
-                    class="series-hero__work-placeholder"
-                    aria-hidden="true"
-                  />
-                </div>
-
-                <h2 class="series-hero__work-title">
-                  <span class="series-hero__work-title-ru">
-                    {{ workLabel(work) }}
-                  </span>
-                  <span v-if="workSub(work)" class="series-hero__work-title-en">{{ workSub(work) }}</span>
-                </h2>
-              </RouterLink>
-            </li>
-          </ul>
-
-          <ul class="series-hero__grid-row">
-            <li
-              v-for="work in gridWorksBottom"
-              :key="work.id"
-              class="series-hero__work"
-            >
-              <RouterLink class="series-hero__work-link" :to="workPath(work.id)">
-                <div class="series-hero__work-media">
-                  <LazyImage
-                    v-if="work.image"
-                    class="series-hero__work-img"
-                    fill
-                    :src="work.image"
-                    :alt="workLabel(work)"
-                    object-fit="contain"
-                  />
-                  <div
-                    v-else
-                    class="series-hero__work-placeholder"
-                    aria-hidden="true"
-                  />
-                </div>
-
-                <h2 class="series-hero__work-title">
-                  <span class="series-hero__work-title-ru">
-                    {{ workLabel(work) }}
-                  </span>
-                  <span v-if="workSub(work)" class="series-hero__work-title-en">{{ workSub(work) }}</span>
-                </h2>
-              </RouterLink>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <ul v-else class="series-hero__works">
+      <ul class="series-hero__works">
         <li
-          v-for="(work, slotIndex) in displayWorks"
-          :key="work?.id ?? `slot-${slotIndex}`"
+          v-for="work in series.works"
+          :key="work.id"
           class="series-hero__work"
-          :class="{ 'series-hero__work--empty': !work }"
         >
-          <RouterLink
-            v-if="work"
-            class="series-hero__work-link"
-            :to="workPath(work.id)"
-          >
+          <RouterLink class="series-hero__work-link" :to="workPath(work.id)">
             <div class="series-hero__work-media">
-              <LazyImage
+              <img
                 v-if="work.image"
                 class="series-hero__work-img"
-                fill
                 :src="work.image"
                 :alt="workLabel(work)"
-                object-fit="contain"
               />
               <div
                 v-else
@@ -164,13 +46,10 @@
               <span v-if="workSub(work)" class="series-hero__work-title-en">{{ workSub(work) }}</span>
             </h2>
 
-            <span class="series-hero__work-cta">Смотреть →</span>
+            <span v-if="showWorkCta(work)" class="series-hero__work-cta">
+              Смотреть →
+            </span>
           </RouterLink>
-          <div
-            v-else
-            class="series-hero__work-media series-hero__work-media--empty"
-            aria-hidden="true"
-          />
         </li>
       </ul>
     </div>
@@ -180,7 +59,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import type { Series, SeriesWork } from '../../data/series'
+import type { Series } from '../../data/series'
 import { formatSeriesYears } from '../../data/series'
 import { workPath } from '../../data/works'
 import {
@@ -188,7 +67,6 @@ import {
   useI18n,
 } from '../../i18n'
 import { getSeriesTitleLines } from '../../i18n/content'
-import LazyImage from '../ui/LazyImage.vue'
 
 const props = defineProps<{
   series: Series
@@ -198,19 +76,6 @@ const { t, isEn, locale } = useI18n()
 
 const displayTitleLines = computed(() =>
   getSeriesTitleLines(props.series, locale.value),
-)
-
-const isFeaturedLayout = computed(
-  () => props.series.id === 'postponed-for-later' && props.series.works.length > 3,
-)
-
-const featuredWork = computed(() => props.series.works[0])
-const gridWorksTop = computed(() => props.series.works.slice(1, 3))
-const gridWorksBottom = computed(() => props.series.works.slice(3, 5))
-
-/** Always keep 3 slots so the grid doesn't shift when a series has fewer works. */
-const displayWorks = computed((): (SeriesWork | undefined)[] =>
-  [0, 1, 2].map((index) => props.series.works[index]),
 )
 
 const worksMeta = computed(() => {
@@ -229,6 +94,11 @@ function workLabel(work: { title: string; titleRu?: string }) {
 function workSub(work: { title: string; titleRu?: string }) {
   if (locale.value === 'en') return ''
   return work.titleRu && work.titleRu !== work.title ? work.title : ''
+}
+
+function showWorkCta(work: { id: string }) {
+  if (props.series.id !== 'postponed-for-later') return true
+  return work.id === 'ready' || work.id === 'almost-out'
 }
 </script>
 
@@ -312,7 +182,7 @@ function workSub(work: { title: string; titleRu?: string }) {
 .series-hero__works {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px 18px;
+  gap: 24px 18px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -320,119 +190,53 @@ function workSub(work: { title: string; titleRu?: string }) {
   align-items: start;
 }
 
-.series-hero__works .series-hero__work-link {
-  height: 100%;
-}
-
-.series-hero__works .series-hero__work-media {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-}
-
-.series-hero__works .series-hero__work-img {
-  width: 100%;
-  height: 100%;
-}
-
-.series-hero__works .series-hero__work-placeholder {
-  aspect-ratio: auto;
-  height: 100%;
-}
-
-.series-hero__works .series-hero__work-media--empty {
-  aspect-ratio: 3 / 4;
-  margin-bottom: 0;
-  background: transparent;
-}
-
-.series-hero__gallery--featured {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 18px 16px;
-  align-items: stretch;
-  min-width: 0;
-}
-
-.series-hero__side {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
-  min-width: 0;
-  height: 100%;
-}
-
-.series-hero__grid-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  min-width: 0;
-}
-
 .series-hero__work {
   min-width: 0;
-}
-
-.series-hero__work--featured {
-  height: 100%;
-  min-height: 0;
 }
 
 .series-hero__work-link {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  height: 100%;
   color: inherit;
   text-decoration: none;
-}
-
-.series-hero__work--featured .series-hero__work-link {
-  height: 100%;
-  min-height: 0;
 }
 
 .series-hero__work-link:hover .series-hero__work-cta {
   opacity: 0.7;
 }
 
-.series-hero__work-media {
-  display: block;
-  width: 100%;
-  margin-bottom: 12px;
-  background: #e8e8e8;
+.series-hero__work-link:hover .series-hero__work-img {
+  transform: scale(1.05);
 }
 
-.series-hero__work--featured .series-hero__work-media {
-  flex: 1 1 auto;
-  min-height: 0;
+.series-hero__work-media {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  margin-bottom: 12px;
+  aspect-ratio: 1 / 1;
+  padding: 10%;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #e8e8e8;
 }
 
 .series-hero__work-img {
-  width: 100%;
-  height: auto;
-}
-
-.series-hero__work--featured .series-hero__work-img {
+  display: block;
   width: 100%;
   height: 100%;
-}
-
-.series-hero__side .series-hero__work-img {
-  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  object-position: center;
+  transform: scale(1);
+  transition: transform 0.35s ease;
 }
 
 .series-hero__work-placeholder {
   width: 100%;
-  aspect-ratio: 1 / 1;
+  height: 100%;
   background: linear-gradient(160deg, #dcdcdc 0%, #c4c4c4 55%, #b0b0b0 100%);
 }
 
@@ -472,10 +276,6 @@ function workSub(work: { title: string; titleRu?: string }) {
   transition: opacity 0.2s ease;
 }
 
-.series-hero__work--featured .series-hero__work-cta {
-  margin-top: auto;
-}
-
 @media (max-width: 900px) {
   .series-hero {
     padding: 36px 20px 48px;
@@ -491,35 +291,15 @@ function workSub(work: { title: string; titleRu?: string }) {
   }
 
   .series-hero__works {
-    grid-template-columns: 1fr;
-    gap: 40px;
-  }
-
-  .series-hero__gallery--featured {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
-
-  .series-hero__work--featured {
-    height: auto;
-  }
-
-  .series-hero__work--featured .series-hero__work-media {
-    flex: 0 0 auto;
-  }
-
-  .series-hero__work--featured .series-hero__work-img {
-    height: auto;
-    aspect-ratio: 1 / 1;
-  }
-
-  .series-hero__side {
-    height: auto;
-    gap: 32px;
-  }
-
-  .series-hero__grid-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .series-hero__works {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
 }
 </style>

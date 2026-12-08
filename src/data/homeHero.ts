@@ -19,7 +19,7 @@ export const homeHero: HeroBannerData = {
   titleLines: ['ОШИБКА', 'БЫТЬ КРАСИВОЙ'],
   titleEn: 'The Error of Being Beautiful',
   description:
-    'Серия о красоте, которая продолжает быть желанной, даже когда начинает ломаться.',
+    'Серия о красоте, которая остаётся желанной, даже когда начинает ломаться.',
   image: bannerImage,
   imageAlt: 'Ошибка быть красивой / The Error of Being Beautiful',
   ctaLabel: 'Смотреть серию',
